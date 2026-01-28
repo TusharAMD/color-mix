@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaPipe Hands Demo</title>
+<style>
+  /* Global reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* Animated gradient background */
+    background: linear-gradient(
+      120deg,
+      #0f2027,
+      #203a43,
+      #2c5364
+    );
+    background-size: 300% 300%;
+    animation: bgShift 10s ease infinite;
+
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h2 {
+    margin-bottom: 16px;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    /* Neon glow */
+    color: #00f7ff;
+    text-shadow:
+      0 0 5px #00f7ff,
+      0 0 10px #00f7ff,
+      0 0 20px #00f7ff;
+  }
+
+  /* Hide raw video feed */
+  video {
+    display: none;
+  }
+
+  /* Canvas styling */
+  canvas {
+    width: 640px;
+    height: 480px;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 18px;
+
+    /* Neon border glow */
+    border: 2px solid rgba(0, 247, 255, 0.6);
+    box-shadow:
+      0 0 10px rgba(0, 247, 255, 0.6),
+      0 0 30px rgba(0, 247, 255, 0.3),
+      inset 0 0 20px rgba(255, 255, 255, 0.1);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  canvas:hover {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 15px rgba(0, 247, 255, 0.8),
+      0 0 45px rgba(0, 247, 255, 0.5);
+  }
+
+  /* Small hint text if you add later */
+  .hint {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    gap: 40px;
+  }
+  .container .hand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.1rem;
+  }
+</style>
+
+</head>
+<body>
+  <h2>Mix Colors</h2>
+  <video id="webcam" autoplay playsinline></video>
+  <div class="container">
+    <div class="hand" id="left-hand">
+      <h3>Left Hand</h3>
+      <input type="color" id="left-color" value="#ff0000">
+    </div>
+
+    <div class="hand" id="right-hand">
+      <h3>Right Hand</h3>
+      <input type="color" id="right-color" value="#0000ff">
+    </div>
+  </div>
+  <canvas id="canvas"></canvas>
+
+  <!-- MediaPipe JS libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix@2.2.0/dist/body-pix.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
